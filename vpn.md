@@ -106,7 +106,7 @@ UserPasswordSet
 SecureNATEnable
 ```
 
-Далее настроим необходимые нам протоколы. Для Windows, MacOS, iOS, Android и Windows Phone (8.1+) можно использовать **L2TP/IPSec**. Включим его:
+Далее настроим необходимый нам протокол. Для Windows, MacOS, iOS, Android и Windows Phone (8.1+) можно использовать **L2TP/IPSec**. Включим его:
 
 ```
 IPsecEnable
