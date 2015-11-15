@@ -6,7 +6,7 @@
 
 При поиске средств для развертывания VPN, самым важным было охватить все устройства которые оказываются в моем чемодане во время путешествий. Ноутбук (Windows + Ubuntu), iPhone, Windows Phone, Android, и с недавних пор еще и MacBook Air. В конце концов я остановился на **[SoftEther VPN](http://www.softether.org/)**, разработанным в японском университете Tsukuba. 
 
-![](https://lh3.googleusercontent.com/proxy/xSfVUuaH2_2VlK4hFbQHEo2SCNowCF2tuyujMRZGz5FmxqEv54LJ6Yd_MR-_bHlULDoDFDbMIahHSQl8gceXn9khoUg2jYJF0m3g3q9pUr0-=w506-h466)
+![](https://www.dropbox.com/s/vvrk49j8ne6jp9p/sofether.jpg?dl=1)
 
 ## Выбор сервера и страны размещения
 
@@ -18,7 +18,7 @@
 
 Для начала создаем новый Droplet в DigitalOcean. Я выбрал сервер за 5$ на базе Ubuntu 14 и разместил его в Нью-йорке, это заняло у меня всего 30 секунд:
 
-![](http://i.imgur.com/RrDP1zH.png)
+![](https://www.dropbox.com/s/in1clmew9pllh6j/server.png?dl=1)
 
 Первым делом обновляем пакеты:
 
@@ -73,4 +73,55 @@ vpnserver start
 3. Use of VPN Tools (certificate creation and Network Traffic Speed Test Tool)
 ```
 
-Выбираем `1. Management of VPN Server or VPN Bridge`.
+Выбираем `1. Management of VPN Server or VPN Bridge`, нам будет предложено указать адрес сервера для подключения, нажимаем <kbd>Enter</kbd> для подключение к локальному серверу. Далее последует выбор виртуального хаба, также просто жмем <kbd>Enter</kbd>. 
+
+Теперь можно приступить к конфигурации. Первым делом устанавливаем пароль для администрирования сервера:
+
+```
+ServerPasswordSet
+```
+
+Далее, создаем новый виртуальный хаб, к которому в дальнейшем будут подключаться пользователи:
+
+```
+hubcreate csssrhub
+```
+
+Пароль для хаба указывать необязательно, так как мы не планируем делегировать администрирование хаба третьему лицу. После создания хаба, переключаемся в режим его администрирования:
+
+```
+Hub csssrhub
+```
+
+Создание пользователей сводится к двум командам:
+
+```
+UserCreate
+UserPasswordSet
+```
+
+Теперь включим для нашего хаба SecureNAT и DHCP. Выполняется это одной командой:
+
+```
+SecureNATEnable
+```
+
+Далее настроим необходимые нам протоколы. Для MacOS, iOS, Android и Windows Phone (8.1+) можно использовать **L2TP/IPSec**. Включим его:
+
+```
+IPsecEnable
+```
+
+На первые три вопроса можно в принципе ответить `yes`, речь о включении различных протоколов доступа. Далее указываем ключ который позже будет использоваться для доступа к VPN серверу (Shared Key). После этого нам будет предложено выбрать стандартный хаб чтобы не добавлять его к имени пользователя каждый раз, вводим здесь название хаба созданного ранее (в моем случае `csssrhub`):
+
+```
+Enable L2TP over IPsec Server Function (yes / no): yes
+Enable Raw L2TP Server Function (yes / no): yes
+Enable EtherIP / L2TPv3 over IPsec Server Function (yes / no): yes
+Pre Shared Key for IPsec (Recommended: 9 letters at maximum): MyVPN
+Default Virtual HUB in a case of omitting the HUB on the Username: csssrhub
+```
+
+На этом конфигурация L2TP/IPSec закончена и можно обробовать подключение. Создадим новое L2TP подключение в iOS:
+
+![](https://www.dropbox.com/s/pega31b4wzolgae/ios.png?dl=1)
