@@ -68,20 +68,9 @@ vpnserver start
 Запускаем `vpncmd`, нам будет предложено три варианта:
 
 ```
-root@vpn:~/SoftEtherVPN# vpncmd
-vpncmd command - SoftEther VPN Command Line Management Utility
-SoftEther VPN Command Line Management Utility (vpncmd command)
-Version 4.19 Build 9599   (English)
-Compiled 2015/10/19 20:09:05 by yagi at pc30
-Copyright (c) SoftEther VPN Project. All Rights Reserved.
-
-By using vpncmd program, the following can be achieved.
-
 1. Management of VPN Server or VPN Bridge
 2. Management of VPN Client
 3. Use of VPN Tools (certificate creation and Network Traffic Speed Test Tool)
-
-Select 1, 2 or 3:
 ```
 
 Выбираем `1. Management of VPN Server or VPN Bridge`.
