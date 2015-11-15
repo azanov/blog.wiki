@@ -106,7 +106,7 @@ UserPasswordSet
 SecureNATEnable
 ```
 
-Далее настроим необходимые нам протоколы. Для MacOS, iOS, Android и Windows Phone (8.1+) можно использовать **L2TP/IPSec**. Включим его:
+Далее настроим необходимые нам протоколы. Для Windows, MacOS, iOS, Android и Windows Phone (8.1+) можно использовать **L2TP/IPSec**. Включим его:
 
 ```
 IPsecEnable
@@ -122,6 +122,9 @@ Pre Shared Key for IPsec (Recommended: 9 letters at maximum): MyVPN
 Default Virtual HUB in a case of omitting the HUB on the Username: csssrhub
 ```
 
-На этом конфигурация L2TP/IPSec закончена и можно обробовать подключение. Создадим новое L2TP подключение в iOS:
+На этом конфигурация L2TP/IPSec закончена и можно опробовать подключение. Создадим новое L2TP подключение в iOS:
 
 ![](https://www.dropbox.com/s/pega31b4wzolgae/ios.png?dl=1)
+
+Также можно настроить подключение в Windows. Для этого создадим новое VPN подключение и изменим несколько свойств:
+
