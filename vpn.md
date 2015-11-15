@@ -122,9 +122,32 @@ Pre Shared Key for IPsec (Recommended: 9 letters at maximum): MyVPN
 Default Virtual HUB in a case of omitting the HUB on the Username: csssrhub
 ```
 
-На этом конфигурация L2TP/IPSec закончена и можно опробовать подключение. Создадим новое L2TP подключение в iOS:
+На этом конфигурация L2TP/IPSec закончена и можно опробовать подключение. 
+
+## L2TP подключение в iOS
 
 ![](https://www.dropbox.com/s/pega31b4wzolgae/ios.png?dl=1)
 
-Также можно настроить подключение в Windows. Для этого создадим новое VPN подключение и изменим несколько свойств:
+Настройка Android и Windows Phone производится аналогично. Для MacOS настройки также отличаются не очень сильно.
 
+## LT2P/IPSec подключение в Windows
+
+В Windows создаем обычное VPN подключение и затем настраиваем его. 
+
+![](https://www.dropbox.com/s/er85n7wg0i3vghe/1.png?dl=1)
+
+В свойствах подключения меняем тип на L2TP/IPSec:
+
+![](https://www.dropbox.com/s/co9ts7jvwpqvls9/6.png?dl=1)
+
+И указываем Shared Key в дополнительных настройках:
+
+![](https://www.dropbox.com/s/oegnqjmwti1de1e/7.png?dl=1)
+
+Все готово! 
+
+## Заключение
+
+При помощи SoftEther VPN у меня очень быстро получилось поднять свой собственный VPN сервер. Помимо L2TP/IPSec также не составит труда настроить поддержку SSTP и OpenVPN. К сожалению пока нет поддержки IKEv2, но я надеюсь что в скором времени она появится.
+
+Желаю всем беззаботных путешествий! Ждём Ваших комментариев в [Твиттере](https://twitter.com/csssr_dev)!
